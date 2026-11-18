@@ -184,5 +184,5 @@ The test set is a collection of `(question, retrieved context, sentence, label)`
 Python · Hugging Face Transformers · sentence-transformers · FAISS · Hugging Face API · spaCy · scikit-learn · Streamlit
  
 ## License
- 
-MIT. See `LICENSE`.
+
+MIT. See [`LICENSE.md`](LICENSE.md).
