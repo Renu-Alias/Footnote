@@ -53,6 +53,8 @@ Entailment / Contradiction / Neutral
         v
 Detection Result
 ```
+1. Call order (control flow): Detector is the entry point, so it is invoked first, and it calls NLIScorer internally.
+2. Data/computation order: the NLI comparison must finish before the final verdict can exist.
 
 **In simple terms:**
 
