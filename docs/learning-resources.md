@@ -1,6 +1,6 @@
 # Learning Resources
 
-Suggested reading for the concepts in [`concepts.md`](concepts.md). Links are grouped by that document's sections. Prefer the **official docs** for APIs and the **papers** for ideas; papers are cited with arXiv IDs so they stay findable even if links move.
+Suggested reading for the concepts in [`concepts.md`](concepts.md). Links are grouped by that document's sections. Prefer the **official docs** for APIs and the **papers** for ideas.
 
 **Priority tags:** `[Must]` start here · `[Rec]` recommended · `[Deep]` optional / go deeper.
 
@@ -10,95 +10,128 @@ Suggested reading for the concepts in [`concepts.md`](concepts.md). Links are gr
 
 ## Fast path (if time is short)
 
-1. RAG survey — Gao et al., *Retrieval-Augmented Generation for Large Language Models: A Survey* (arXiv:2312.10997) `[Must]`
-2. Hugging Face NLP course — Ch. 1, 3, 6 (pipelines, fine-tuning, tokenizers) `[Must]`
-3. Sentence-Transformers docs — *Cross-Encoders* + *Bi-Encoders* `[Must]`
-4. FAISS wiki — *Getting started* `[Rec]`
-5. scikit-learn — *Metrics and scoring* `[Must]`
-6. RAGAS docs — faithfulness / context-relevance metrics `[Rec]`
+1. **RAG survey** — <https://arxiv.org/abs/2312.10997> `[Must]`
+2. **Hugging Face NLP course** — <https://huggingface.co/learn/nlp-course> `[Must]`
+3. **Sentence-Transformers — Cross-Encoders** — <https://www.sbert.net/examples/applications/cross-encoder/README.html> `[Must]`
+4. **FAISS wiki** — <https://github.com/facebookresearch/faiss/wiki> `[Rec]`
+5. **scikit-learn — Metrics and scoring** — <https://scikit-learn.org/stable/modules/model_evaluation.html> `[Must]`
+6. **RAGAS docs** — <https://docs.ragas.io/> `[Rec]`
 
 ---
 
 ## 1. RAG and hallucination
 
-- **RAG paper** — Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* (arXiv:2005.11401) `[Must]`
-- **RAG survey** — Gao et al. (arXiv:2312.10997) `[Must]`
-- **Hallucination survey** — Ji et al., *Survey of Hallucination in Natural Language Generation* (arXiv:2202.03629) `[Rec]`
-- **RAGTruth** — Niu et al., *A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models* (arXiv:2401.00396) · code: `github.com/ParticleMedia/RAGTruth` `[Rec]`
-- **HaluEval** — Li et al., *A Large-Scale Hallucination Evaluation Benchmark for LLMs* (arXiv:2305.11747) · code: `github.com/RUCAIBox/HaluEval` `[Rec]`
-- **Attribution / groundedness** — Rashkin et al., *Measuring Attribution in Natural Language Generation Models* (arXiv:2112.12870) `[Deep]`
-- **RAGAS** — RAG evaluation metrics docs: `docs.ragas.io` `[Rec]`
+| Resource | Link | Priority |
+|---|---|---|
+| RAG paper (Lewis et al.) | <https://arxiv.org/abs/2005.11401> | `[Must]` |
+| RAG survey (Gao et al.) | <https://arxiv.org/abs/2312.10997> | `[Must]` |
+| Hallucination survey (Ji et al.) | <https://arxiv.org/abs/2202.03629> | `[Rec]` |
+| RAGTruth paper | <https://arxiv.org/abs/2401.00396> | `[Rec]` |
+| RAGTruth code | <https://github.com/ParticleMedia/RAGTruth> | `[Rec]` |
+| HaluEval paper | <https://arxiv.org/abs/2305.11747> | `[Rec]` |
+| HaluEval code | <https://github.com/RUCAIBox/HaluEval> | `[Rec]` |
+| Attribution (ATTRIB, Rashkin et al.) | <https://arxiv.org/abs/2112.12870> | `[Deep]` |
+| RAGAS docs | <https://docs.ragas.io/> | `[Rec]` |
 
 ## 2. Natural Language Inference (NLI)
 
-- **SNLI** — Bowman et al., *A large annotated corpus for learning natural language inference* (arXiv:1508.05326) `[Rec]`
-- **MultiNLI** — Williams et al., *A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference* (arXiv:1704.05426) `[Rec]`
-- **Hugging Face — text classification / sequence classification**: `huggingface.co/docs/transformers/tasks/sequence_classification` `[Must]`
-- **Hugging Face NLP course** (free): `huggingface.co/learn/nlp-course` — Ch. 3 (fine-tuning) and Ch. 6 (tokenizers) `[Must]`
-- **Model cards** (read `id2label`!):
-  - `huggingface.co/cross-encoder/nli-deberta-v3-small`
-  - `huggingface.co/facebook/bart-large-mnli`
-  - `huggingface.co/roberta-large-mnli`
-- **`AutoConfig` / `id2label`** — Transformers docs: `huggingface.co/docs/transformers/model_doc/auto#autoconfig` `[Must]`
-- **Truncation & max length** — Tokenizer docs: `huggingface.co/docs/transformers/pad_truncation` `[Rec]`
-- **Cross-encoders vs. bi-encoders** — `sbert.net/examples/applications/cross-encoder/README.html` and `sbert.net/examples/applications/retrieve_rerank/README.html` `[Must]`
+| Resource | Link | Priority |
+|---|---|---|
+| SNLI paper | <https://arxiv.org/abs/1508.05326> | `[Rec]` |
+| MultiNLI paper | <https://arxiv.org/abs/1704.05426> | `[Rec]` |
+| HF — sequence classification | <https://huggingface.co/docs/transformers/tasks/sequence_classification> | `[Must]` |
+| HF NLP course | <https://huggingface.co/learn/nlp-course> | `[Must]` |
+| `cross-encoder/nli-deberta-v3-small` | <https://huggingface.co/cross-encoder/nli-deberta-v3-small> | `[Must]` |
+| `facebook/bart-large-mnli` | <https://huggingface.co/facebook/bart-large-mnli> | `[Rec]` |
+| `roberta-large-mnli` | <https://huggingface.co/roberta-large-mnli> | `[Rec]` |
+| `AutoConfig` (`id2label`) | <https://huggingface.co/docs/transformers/model_doc/auto#transformers.AutoConfig> | `[Must]` |
+| Padding & truncation | <https://huggingface.co/docs/transformers/pad_truncation> | `[Rec]` |
+| Cross-encoders | <https://www.sbert.net/examples/applications/cross-encoder/README.html> | `[Must]` |
+| Retrieve & re-rank (bi- vs cross-encoder) | <https://www.sbert.net/examples/applications/retrieve_rerank/README.html> | `[Must]` |
 
 ## 3. Embeddings and vector retrieval
 
-- **Sentence-Transformers docs** — `sbert.net` (`[Must]`), especially *Semantic Search* and *Retrieve & Re-Rank*
-- **`all-MiniLM-L6-v2` model card** — `huggingface.co/sentence-transformers/all-MiniLM-L6-v2` `[Must]`
-- **FAISS wiki** — `github.com/facebookresearch/faiss/wiki` (*Getting started*, *Guidelines to choose an index*) `[Rec]`
-- **Cosine similarity (scikit-learn)** — `scikit-learn.org/stable/modules/metrics.html#cosine-similarity` `[Rec]`
-- **Chunking strategies** — Pinecone *Chunking Strategies for LLM Applications* (blog) and LlamaIndex *Text splitters* docs `[Rec]`
-- **Dense X Retrieval / propositions** — Chen et al. (arXiv:2312.06648), on what granularity to index `[Deep]`
+| Resource | Link | Priority |
+|---|---|---|
+| Sentence-Transformers docs | <https://www.sbert.net/> | `[Must]` |
+| Semantic search | <https://www.sbert.net/examples/applications/semantic-search/README.html> | `[Rec]` |
+| `all-MiniLM-L6-v2` model card | <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2> | `[Must]` |
+| FAISS wiki | <https://github.com/facebookresearch/faiss/wiki> | `[Rec]` |
+| FAISS — Getting started | <https://github.com/facebookresearch/faiss/wiki/Getting-started> | `[Rec]` |
+| FAISS — choose an index | <https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index> | `[Rec]` |
+| scikit-learn — cosine similarity | <https://scikit-learn.org/stable/modules/metrics.html#cosine-similarity> | `[Rec]` |
+| Pinecone — chunking strategies | <https://www.pinecone.io/learn/chunking-strategies/> | `[Rec]` |
+| LlamaIndex — node parsers / splitters | <https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/> | `[Rec]` |
+| Dense X Retrieval (propositions) | <https://arxiv.org/abs/2312.06648> | `[Deep]` |
 
 ## 4. LLM generation and cost control
 
-- **Anthropic API docs** — `docs.anthropic.com` (or `docs.claude.com`): Messages API, parameters (`temperature`, `max_tokens`) `[Must]`
-- **Anthropic prompt engineering overview** — *Prompt engineering* section of the docs `[Rec]`
-- **Anthropic Python SDK** — `github.com/anthropics/anthropic-sdk-python` `[Must]`
-- **python-dotenv** — `pypi.org/project/python-dotenv/` `[Rec]`
-- **Sampling / temperature** — API reference for `temperature`; optional theory: Holtzman et al., *The Curious Case of Neural Text Degeneration* (arXiv:1904.09751) `[Deep]`
-- **Caching** — Python `functools.lru_cache` (`docs.python.org/3/library/functools.html`) and `hashlib` (`docs.python.org/3/library/hashlib.html`) `[Rec]`
+| Resource | Link | Priority |
+|---|---|---|
+| Anthropic API docs | <https://docs.anthropic.com/> | `[Must]` |
+| Anthropic docs (new home) | <https://docs.claude.com/> | `[Must]` |
+| Prompt engineering overview | <https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview> | `[Rec]` |
+| Anthropic Python SDK | <https://github.com/anthropics/anthropic-sdk-python> | `[Must]` |
+| python-dotenv | <https://pypi.org/project/python-dotenv/> | `[Rec]` |
+| Nucleus sampling paper | <https://arxiv.org/abs/1904.09751> | `[Deep]` |
+| `functools` (caching) | <https://docs.python.org/3/library/functools.html> | `[Rec]` |
+| `hashlib` (prompt hashing) | <https://docs.python.org/3/library/hashlib.html> | `[Rec]` |
 
 ## 5. Detector design
 
-- **Thresholds / operating point** — scikit-learn *Precision-Recall* example and `precision_recall_curve` docs `[Must]`
-- **Sentence segmentation** — spaCy *Linguistic Features* (`spacy.io/usage/linguistic-features`) and pySBD (`github.com/nipunsadvilkar/pySBD`) `[Rec]`
-- **Claim decomposition** — FActScore, Min et al. (arXiv:2305.14251); Dense X Retrieval (arXiv:2312.06648) `[Rec]`
-- **Evidence / citation spans** — Gao et al., *Enabling Large Language Models to Generate Text with Citations* (ALCE, arXiv:2305.14627) `[Deep]`
-- **RAGAS** — faithfulness, answer/context relevance, context precision/recall `[Rec]`
+| Resource | Link | Priority |
+|---|---|---|
+| scikit-learn — PR curve example | <https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html> | `[Must]` |
+| `precision_recall_curve` | <https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_curve.html> | `[Must]` |
+| spaCy — linguistic features | <https://spacy.io/usage/linguistic-features> | `[Rec]` |
+| pySBD (sentence splitting) | <https://github.com/nipunsadvilkar/pySBD> | `[Rec]` |
+| FActScore (claim decomposition) | <https://arxiv.org/abs/2305.14251> | `[Rec]` |
+| Dense X Retrieval (propositions) | <https://arxiv.org/abs/2312.06648> | `[Rec]` |
+| ALCE (citations / evidence spans) | <https://arxiv.org/abs/2305.14627> | `[Deep]` |
+| RAGAS docs | <https://docs.ragas.io/> | `[Rec]` |
 
 ## 6. Evaluation and ML metrics
 
-- **scikit-learn — Metrics and scoring** — `scikit-learn.org/stable/modules/model_evaluation.html` `[Must]`
-- **Classification metrics** (precision/recall/F1/confusion matrix) — same page, *Classification metrics* `[Must]`
-- **PR vs. ROC** — Davis & Goadrich, *The Relationship Between Precision-Recall and ROC Curves* (ICML 2006) `[Rec]`
-- **AUROC** — `roc_auc_score` docs `[Must]`
-- **Cohen's kappa / inter-annotator agreement** — `cohen_kappa_score` docs; Landis & Koch (1977) for interpretation bands `[Must]`
-- **Confidence intervals for proportions** — Brown, Cai & DasGupta, *Interval Estimation for a Binomial Proportion* (2001); or bootstrap (Efron) `[Rec]`
-- **RAGTruth / HaluEval** — see Section 1 `[Rec]`
-- **RAGAS** — `docs.ragas.io` `[Rec]`
+| Resource | Link | Priority |
+|---|---|---|
+| scikit-learn — Metrics and scoring | <https://scikit-learn.org/stable/modules/model_evaluation.html> | `[Must]` |
+| Classification metrics | <https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics> | `[Must]` |
+| `roc_auc_score` | <https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html> | `[Must]` |
+| `cohen_kappa_score` | <https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html> | `[Must]` |
+| PR vs. ROC (Davis & Goadrich, 2006) | <https://doi.org/10.1145/1143844.1143874> | `[Rec]` |
+| PR vs. ROC (PDF) | <https://www.biostat.wisc.edu/~page/rocpr.pdf> | `[Rec]` |
+| Landis & Koch (kappa interpretation) | <https://doi.org/10.2307/2529310> | `[Rec]` |
+| Brown, Cai & DasGupta — binomial CIs | <https://projecteuclid.org/journals/statistical-science/volume-16/issue-2/Interval-Estimation-for-a-Binomial-Proportion/10.1214/ss/1009213286.full> | `[Deep]` |
+| RAGTruth | <https://arxiv.org/abs/2401.00396> | `[Rec]` |
+| HaluEval | <https://arxiv.org/abs/2305.11747> | `[Rec]` |
 
 ## 7. Engineering and tooling
 
-- **Python `venv`** — `docs.python.org/3/library/venv.html` `[Must]`
-- **pip / requirements files** — `pip.pypa.io/en/stable/user_guide/` `[Must]`
-- **Hugging Face Transformers** — `huggingface.co/docs/transformers` (`[Must]`); **PyTorch tutorials** — `pytorch.org/tutorials/` `[Rec]`
-- **Batched inference** — Transformers *pipeline* / `Trainer` docs, or write a manual batch loop `[Rec]`
-- **pytest** — `docs.pytest.org` (fixtures especially) `[Must]`
-- **Streamlit** — `docs.streamlit.io` `[Must]`
-- **Hugging Face Spaces** — `huggingface.co/docs/hub/spaces` `[Rec]`
-- **Streamlit Community Cloud** — `docs.streamlit.io/deploy/streamlit-community-cloud` `[Rec]`
-- **Git** — *Pro Git* book: `git-scm.com/book/en/v2` `[Must]`; `.gitignore` patterns: `git-scm.com/docs/gitignore`
+| Resource | Link | Priority |
+|---|---|---|
+| Python `venv` | <https://docs.python.org/3/library/venv.html> | `[Must]` |
+| pip user guide | <https://pip.pypa.io/en/stable/user_guide/> | `[Must]` |
+| Hugging Face Transformers | <https://huggingface.co/docs/transformers> | `[Must]` |
+| PyTorch tutorials | <https://pytorch.org/tutorials/> | `[Rec]` |
+| pytest | <https://docs.pytest.org/> | `[Must]` |
+| Streamlit docs | <https://docs.streamlit.io/> | `[Must]` |
+| Hugging Face Spaces | <https://huggingface.co/docs/hub/spaces> | `[Rec]` |
+| Streamlit Community Cloud | <https://docs.streamlit.io/deploy/streamlit-community-cloud> | `[Rec]` |
+| Pro Git book | <https://git-scm.com/book/en/v2> | `[Must]` |
+| `gitignore` reference | <https://git-scm.com/docs/gitignore> | `[Rec]` |
 
 ## 8. Supporting background
 
-- **Linear algebra** — 3Blue1Brown, *Essence of Linear Algebra* (YouTube) `[Rec]`; MIT 18.06 (Strang) `[Deep]`
-- **Probability / softmax** — 3Blue1Brown *Bayes theorem*; `en.wikipedia.org/wiki/Softmax_function` `[Rec]`
-- **Neural network basics** — 3Blue1Brown *Neural Networks* series, or fast.ai *Practical Deep Learning* `[Rec]`
-- **Classical NLP** — Jurafsky & Martin, *Speech and Language Processing* (3rd ed. draft): `web.stanford.edu/~jurafsky/slp3/` `[Deep]`
-- **Linguistics bits** (negation, coreference, numerals) — spaCy linguistic features + SLP3 chapters `[Rec]`
+| Resource | Link | Priority |
+|---|---|---|
+| 3Blue1Brown — Essence of Linear Algebra | <https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab> | `[Rec]` |
+| MIT 18.06 Linear Algebra (Strang) | <https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/> | `[Deep]` |
+| 3Blue1Brown — Bayes theorem | <https://www.youtube.com/watch?v=HZGCoVF3YvM> | `[Rec]` |
+| Softmax function | <https://en.wikipedia.org/wiki/Softmax_function> | `[Rec]` |
+| 3Blue1Brown — Neural Networks | <https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi> | `[Rec]` |
+| fast.ai — Practical Deep Learning | <https://course.fast.ai/> | `[Rec]` |
+| Jurafsky & Martin — SLP3 | <https://web.stanford.edu/~jurafsky/slp3/> | `[Deep]` |
+| spaCy — linguistic features | <https://spacy.io/usage/linguistic-features> | `[Rec]` |
 
 ---
 
